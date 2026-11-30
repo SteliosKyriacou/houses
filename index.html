@@ -391,7 +391,7 @@ function draw(list){
     const cx=X(h.price)+(n-1)*9, cy=Y(h.q)+((n-1)%2?6:0);
     const a=el("a",{href:h.url,target:"_blank",rel:"noopener",class:"pt",tabindex:0,"aria-label":`${h.area}, ${eur(h.price)} a month, prettiness ${h.q}`},svg);
     el("circle",{cx,cy,r:h.front?7.5:5.5,fill:h.front?"var(--bloom)":color(h),"fill-opacity":h.front?1:.85,stroke:h.priv?"var(--fg)":"var(--panel)","stroke-width":h.priv?2.5:1.2},a);
-    if(h.front){const right=cx>W-170;el("text",{x:right?cx-11:cx+11,y:cy-9,"text-anchor":right?"end":"start",style:"fill:var(--fg);font-size:12px;font-weight:600"},svg).textContent=h.area}
+    if(h.front&&n===1){const right=cx>W-170;el("text",{x:right?cx-11:cx+11,y:cy-9,"text-anchor":right?"end":"start",style:"fill:var(--fg);font-size:12px;font-weight:600"},svg).textContent=h.area}
     const show=()=>{tip.innerHTML=`<b>${h.area} · ${eur(h.price)}/mo</b>${h.beds} bed ${h.type.toLowerCase()}${h.m2?` · ${h.m2} m²`:""} · prettiness ${h.q}<br>${h.note}<br><i>${h.priv?"Private owner · ":""}click to open ${h.src}</i>`;tip.hidden=false;
       const r=svg.getBoundingClientRect(),c=chart.getBoundingClientRect(),s=r.width/W;
       let left=r.left-c.left+cx*s+14,top=r.top-c.top+cy*s-10;if(left+280>c.width)left=r.left-c.left+cx*s-284;
