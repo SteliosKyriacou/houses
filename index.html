@@ -66,13 +66,13 @@ a{color:var(--sea)}
 <div class="wrap">
   <header>
     <h1>Kokkinochoria rentals: price vs. prettiness</h1>
-    <p class="sub">26 houses with 3+ bedrooms offered long-term, as of 30 Nov 2026. Prettiness is my 1 to 10 score from each listing's first photos. Pink dots are the Pareto frontier: for each of these, no other house is both cheaper and prettier. Click any dot to open the listing.</p>
+    <p class="sub">34 houses with 3+ bedrooms for rent, as of 30 Nov 2026. Prettiness is my 1 to 10 score from each listing's first photos. Pink dots are the Pareto frontier: for each of these, no other house is both cheaper and prettier. Click any dot to open the listing.</p>
   </header>
 
   <div class="legend" aria-hidden="true">
     <span><i class="dot" style="background:var(--bloom)"></i>Pareto frontier</span>
     <span><i class="dot" style="background:var(--sea)"></i>Coastal (Pernera, Kapparis, Protaras, Ayia Triada)</span>
-    <span><i class="dot" style="background:var(--village)"></i>Inland village</span>
+    <span><i class="dot" style="background:var(--village)"></i>Village (Sotira incl. Agia Thekla, Avgorou, Frenaros, Vrysoulles, Xylofagou)</span>
   </div>
 
   <div class="chart" id="chart"><div class="tip" id="tip" hidden></div></div>
@@ -90,7 +90,7 @@ a{color:var(--sea)}
     <tbody id="rows"></tbody>
   </table></div>
 
-  <p class="foot">Sources: Spitogatos, Arena Properties, RentalsCYP. Bazaraki and Home.cy block automated browsing, so they're not included. Prettiness is one person's read of 4 photos per listing; agencies pick flattering shots. The Avgorou rent comes from the listing title (the page says "price on call"). Confirm availability before viewing.</p>
+  <p class="foot">Sources: Spitogatos, Arena Properties, RentalsCYP, dom.com.cy, Index.cy. The dom.com.cy listings don't state the lease term, so ask whether they're long-term. Bazaraki and Home.cy block automated browsing, so they're not plotted. Bazaraki leads I couldn't open: a <a href="https://www.bazaraki.com/real-estate-to-rent/xylofagou/" target="_blank" rel="noopener">3-bed villa in Xylofagou at €850</a> (170 m²) and a <a href="https://www.bazaraki.com/adv/6769208_3-bedroom-detached-house-to-rent/" target="_blank" rel="noopener">3-bed detached house in Famagusta district at €2,400</a>. Prettiness is one person's read of 4 photos per listing; agencies pick flattering shots. The Avgorou rent comes from the listing title (the page says "price on call"). Confirm availability before viewing.</p>
 </div>
 
 <script>
@@ -120,6 +120,14 @@ const H=[
  {area:"Pernera",v:0,type:"Detached villa, pool",beds:3,m2:175,price:3350,q:7.5,note:"Pool with sea glimpse, white villa, plain lounge",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20411598"},
  {area:"Kapparis",v:0,type:"Detached, furnished, pool",beds:3,m2:145,price:3500,q:8,note:"Modern, sea views from the pool, clean white kitchen",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/19705485"},
  {area:"Kapparis",v:0,type:"Detached, furnished",beds:5,m2:222,price:7100,q:9,note:"Lawn down to the sea, warm boho interiors",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/21268375"},
+ {area:"Avgorou",v:1,type:"House, garden, 340 m² plot",beds:3,m2:170,price:1450,q:6,note:"Furnished, fairly modern interiors with a statement chandelier, garden",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/246710/"},
+ {area:"Sotira (Agia Thekla)",v:1,type:"Villa, private pool, jacuzzi",beds:3,m2:135,price:1900,q:5.5,note:"Plain two-storey, paved yard with 4×8 pool, solar panels, pets OK. Also on Index.cy",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/246317/"},
+ {area:"Sotira (Agia Thekla)",v:1,type:"Villa, sea-view veranda, pool",beds:3,m2:170,price:2200,q:5.5,note:"Pool and sea-view balcony, all en-suite, dated kitchen",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/229674/"},
+ {area:"Sotira (Agia Thekla)",v:1,type:"Villa, private pool",beds:4,m2:220,price:2300,q:6,note:"Pool with pergola on a big plot, plain white interiors",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/234387/"},
+ {area:"Sotira (Agia Thekla)",v:1,type:"Villa, pool, near beach",beds:4,m2:null,price:2500,q:6.5,note:"White villa with pool and garden, modern-ish lounge",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/218237/"},
+ {area:"Sotira (Agia Thekla)",v:1,type:"Villa, renovated Apr 2026",beds:3,m2:170,price:3000,q:7,note:"Lawn and pool, BBQ, fresh white kitchen",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/241403/"},
+ {area:"Sotira (Agia Thekla)",v:1,type:"House, pool, palms",beds:3,m2:155,price:3000,q:6,note:"Pretty palm-lined pool, dated wood kitchen inside",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/229771/"},
+ {area:"Sotira (Agia Thekla)",v:1,type:"House, 939 m² plot",beds:4,m2:210,price:5500,q:4,note:"Dated, scrubby plot, listing says it's under renovation",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/216801/"},
  {area:"Paralimni seafront",v:0,type:"Villa, beach access",beds:5,m2:222,price:8000,q:9.5,note:"Frontline sea views, big pool, magazine-grade interiors",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/19623038"}
 ];
 const eur=n=>"€"+n.toLocaleString("en-US");
