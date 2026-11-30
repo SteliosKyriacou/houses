@@ -93,8 +93,8 @@ a{color:var(--sea)}
     <span class="lbl">Max rent</span>
     <button class="pill" data-g="max" data-v="1500" aria-pressed="false">€1,500</button>
     <button class="pill" data-g="max" data-v="2000" aria-pressed="false">€2,000</button>
-    <button class="pill" data-g="max" data-v="3000" aria-pressed="true">€3,000</button>
-    <button class="pill" data-g="max" data-v="99999" aria-pressed="false">Any</button>
+    <button class="pill" data-g="max" data-v="3000" aria-pressed="false">€3,000</button>
+    <button class="pill" data-g="max" data-v="99999" aria-pressed="true">Any</button>
   </div>
 
   <div class="legend" aria-hidden="true">
@@ -120,7 +120,7 @@ a{color:var(--sea)}
     <tbody id="rows"></tbody>
   </table></div>
 
-  <p class="foot">Sources: Bazaraki (read through a normal browser session), Spitogatos, dom.com.cy, Arena Properties, RentalsCYP, Index.cy. On Bazaraki, private owners' 3+ bed houses have a median of €1,600 a month against €2,500 for agency listings, so the "Private owners only" filter is the closest thing here to local prices. Houses listed on several sites appear once; where a private owner and an agent list the same house, the private listing is kept. Two cheap Bazaraki ads have no photos, so they're in the table but not on the chart. Bazaraki has no houses for rent right now in Xylofagou, Ormideia, Xylotymbou, Troulloi or Avdellero. The dom.com.cy listings don't state the lease term. Prettiness is one person's read of 3 or 4 photos per listing. Confirm availability before viewing.</p>
+  <p class="foot">Sources: Bazaraki (read through a normal browser session), Spitogatos, dom.com.cy, Arena Properties, RentalsCYP, Index.cy. On Bazaraki, private owners' 3+ bed houses have a median of €1,600 a month against €2,500 for agency listings, so the "Private owners only" filter is the closest thing here to local prices. Houses listed on several sites appear once per listing, marked "same house as…" in the notes. Two cheap Bazaraki ads have no photos, so they're in the table but not on the chart. Bazaraki has no houses for rent right now in Xylofagou, Ormideia, Xylotymbou, Troulloi or Avdellero. The dom.com.cy listings don't state the lease term. Prettiness is one person's read of 3 or 4 photos per listing. Confirm availability before viewing.</p>
 </div>
 
 <script>
@@ -145,6 +145,7 @@ const F0=[
  ["Ayia Triada",0,"Villa, private pool",4,130,1950,6.5,"Pool among palms, a bit cramped","Arena A13024","https://www.arenapropertiescy.com/famagusta/ayia-triada/rent-houses/beautiful-4-bed-villa-private-swimming-pool-rent-ayia-triada-lot"],
  ["Pernera",0,"Detached, pool",3,130,2000,7,"Palm garden, gazebo, pool","Spitogatos",S(21377894)],
  ["Kapparis",0,"Villa, pool + garden",3,140,2000,6.5,"Good pool, traditional interior","Spitogatos",S(20957450)],
+ ["Sotira (Agia Thekla)",1,"Villa, private pool, jacuzzi",3,135,1900,5.5,"Same house as the Bazaraki owner listing","dom.com.cy",D(246317)],
  ["Sotira (Agia Thekla)",1,"Villa, sea-view veranda, pool",3,170,2200,5.5,"All en-suite, dated kitchen","dom.com.cy",D(229674)],
  ["Sotira (Agia Thekla)",1,"Villa, private pool",4,220,2300,6,"Pool with pergola, plain interiors","dom.com.cy",D(234387)],
  ["Cape Greco",0,"Detached, sea views",3,135,2400,8,"Bright white rooms, pool terrace","Spitogatos",S(20874009)],
@@ -231,7 +232,27 @@ const BZ=[
  [6780035,2000,"d3",190,"Oroklini","l",0,1,6.5,"Pool, modern"],
  [6775478,2000,"s3",130,"Oroklini coast","l",0,0,6,"Lush garden, sea views"],
  [6794696,2000,"s3",130,"Dhekelia","l",0,0,5.5,"Sea views, dated"],
- [6825615,2000,"d3",135,"Dhekelia","l",0,0,5.5,"Pool, dated"]
+ [6825615,2000,"d3",135,"Dhekelia","l",0,0,5.5,"Pool, dated"],
+ // duplicates of houses listed elsewhere, kept and marked
+ [6795439,1300,"v3",135,"Pernera","f",0,0,4.5,"Same house as Arena A2900"],
+ [6820860,1450,"s3",170,"Avgorou","f",1,1,6,"Same house as the dom.com.cy Avgorou listing"],
+ [6781605,1500,"s3",110,"Oroklini","l",0,0,5.5,"Same house as Spitogatos 21272850"],
+ [6773136,1500,"v4",240,"Aradippou","l",0,0,4,"Same house as Spitogatos 18600369"],
+ [6822856,1500,"v4",260,"Aradippou","l",0,0,4,"Same house as Spitogatos 18600369"],
+ [6801400,1550,"d3",159,"Larnaca (Chrysopolitissa)","l",0,0,5.5,"Same house as Spitogatos 20758736"],
+ [6790429,1600,"v3",145,"Kapparis","f",0,0,6,"Same house as the owner's Bazaraki listing"],
+ [6782246,1700,"v3",130,"Pernera","f",0,0,6.5,"Likely same house as Arena A12756"],
+ [6763465,1700,"s3",170,"Livadia","l",0,0,5,"Same house as Spitogatos 20998918"],
+ [6876982,1750,"d3",150,"Livadia","l",0,0,4.5,"Same house as the Kokkines owner listing"],
+ [6876667,1750,"v3",160,"Livadia","l",0,0,4.5,"Same house as the Kokkines owner listing"],
+ [6513078,1800,"v3",140,"Oroklini coast","l",0,0,5.5,"Same house as dom.com.cy 218375"],
+ [6848640,1900,"v3",125,"Ayia Triada","f",0,0,7.5,"Same house as Arena A7408"],
+ [6869012,1950,"v4",130,"Ayia Triada","f",0,0,6.5,"Same house as Arena A13024"],
+ [6868207,2000,"v3",130,"Pernera","f",0,0,7,"Same house as Spitogatos 21377894"],
+ [6788934,2000,"v3",140,"Kapparis","f",0,0,6.5,"Same house as Spitogatos 20957450"],
+ [6345803,2000,"d3",150,"Livadia","l",0,0,6,"Same house as Spitogatos 20221197"],
+ [6799938,2000,"v4",320,"Larnaca (Sotiros)","l",0,0,5,"Same house as Spitogatos 21126008"],
+ [6854067,2000,"s4",320,"Larnaca (Agioi Anargyroi)","l",0,0,5,"Same house as Spitogatos 21126008"]
 ];
 // Larnaca agency listings: [area, type, beds, m2, price, q, note, src, id]
 const LA=[
@@ -306,7 +327,22 @@ const LA=[
  ["Larnaca (Drosia)","House",3,200,1300,4.5,"Plain, dated","D",247540],
  ["Aradippou","Villa, 6,000 m² plot",5,688,11000,5,"Dated wood interiors","D",247747],
  ["Oroklini","Townhouse",3,160,1250,4.5,"Ordinary","D",248851],
- ["Livadia","Villa, pool",3,250,3300,6,"New two-storey, pool","D",248877]
+ ["Livadia","Villa, pool",3,250,3300,6,"New two-storey, pool","D",248877],
+ ["Aradippou","Detached house",4,260,1500,4,"Ornate, dated furnishings","S",18600369],
+ ["Livadia","Detached house, pool",3,150,2000,6,"Small pool, walk to the beach","S",20221197],
+ ["Larnaca (Chrysopolitissa)","Upper-floor house",3,159,1550,5.5,"Renovated, modern kitchen","S",20758736],
+ ["Livadia","Villa",3,170,1700,5,"Classic Cypriot villa","S",20998918],
+ ["Larnaca (Sotiros)","Villa",4,320,2000,5,"Big villa, slate floors","S",21126008],
+ ["Oroklini","Villa",3,170,1500,5.5,"Modern grey interiors","S",21272850],
+ ["Larnaca town","Semi-detached",3,220,1500,4,"Plain; same house as the Sotiros owner listing on Bazaraki","S",21399009],
+ ["Larnaca (Sotiros)","Detached house",4,272,2200,4.5,"Same house as Spitogatos 20213587","S",20281452],
+ ["Oroklini","Detached house",4,320,2500,6,"Same house as dom.com.cy 233142","S",20872660],
+ ["Larnaca (Agios Nikolaos)","Maisonette",3,145,1100,4,"Same house as Spitogatos 21093841","S",21096083],
+ ["Oroklini beach","Detached house",3,155,2400,6,"Same house as Spitogatos 21327490","S",21118023],
+ ["Dhekelia","Villa",3,160,2400,6,"Same house as Spitogatos 21327490","S",21327930],
+ ["Oroklini coast","Villa",4,203,3450,7,"Likely same house as dom.com.cy 243212","S",21313078],
+ ["Oroklini","House",3,145,1650,5,"Same house as the Bazaraki owner listing","D",249413],
+ ["Larnaca (Drosia)","Villa",5,460,5000,4.5,"Ornate; listing text says 'for sale', check","D",248449]
 ];
 const H=[];
 F0.forEach(([area,v,type,beds,m2,price,q,note,src,url])=>H.push({area,r:"f",v,type,beds,m2,price,q,note,src,url,priv:0}));
@@ -314,8 +350,8 @@ BZ.forEach(([id,price,tb,m2,area,r,v,priv,q,note])=>{const t=tb[0],beds=+tb.slic
 LA.forEach(([area,type,beds,m2,price,q,note,s,id])=>H.push({area,r:"l",v:0,type,beds,m2,price,q,note,src:s==="S"?"Spitogatos":"dom.com.cy",url:s==="S"?S(id):D(id),priv:0}));
 
 const eur=n=>"€"+n.toLocaleString("en-US");
-const state={reg:"all",own:"all",max:"3000",sort:"cost"};
-try{const s=JSON.parse(localStorage.getItem("rentState")||"{}");Object.assign(state,s)}catch(e){}
+const state={reg:"all",own:"all",max:"99999",sort:"cost"};
+try{const s=JSON.parse(localStorage.getItem("rentState2")||"{}");Object.assign(state,s)}catch(e){}
 const visible=()=>H.filter(h=>(state.reg==="all"||h.r===state.reg)&&(state.own==="all"||h.priv)&&h.price<=+state.max);
 const color=h=>h.r==="l"?"var(--lar)":h.v?"var(--village)":"var(--sea)";
 
@@ -372,7 +408,7 @@ function render(){
     <td class="note">${h.note}</td>
     <td><a href="${h.url}" target="_blank" rel="noopener">${h.src}</a></td></tr>`).join("")||'<tr><td colspan="7" class="note">No houses match these filters.</td></tr>';
   document.querySelectorAll("button.pill").forEach(b=>b.setAttribute("aria-pressed",state[b.dataset.g]===b.dataset.v));
-  try{localStorage.setItem("rentState",JSON.stringify(state))}catch(e){}
+  try{localStorage.setItem("rentState2",JSON.stringify(state))}catch(e){}
 }
 document.querySelectorAll("button.pill").forEach(b=>b.addEventListener("click",()=>{state[b.dataset.g]=b.dataset.v;render()}));
 render();
