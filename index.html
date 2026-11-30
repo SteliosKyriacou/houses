@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Kokkinochoria Rental Frontier</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column; chart is the hero, sortable ledger below. Whitewash + Aegean blue, bougainvillea for the frontier. */
+:root{
+  --bg:#f7f8f9; --panel:#ffffff; --fg:#14202b; --muted:#5b6977; --line:#dde3e8;
+  --sea:#1f5f99; --sea-soft:#d8e6f3; --bloom:#c2187a; --bloom-soft:#f6d9ea; --village:#2e8b57;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"DM Sans",ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f161d; --panel:#16212b; --fg:#e6edf3; --muted:#93a3b2; --line:#26333f;
+  --sea:#6aa9e0; --sea-soft:#1c3247; --bloom:#f06bb4; --bloom-soft:#43213a; --village:#5cc48a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --panel:#16212b; --fg:#e6edf3; --muted:#93a3b2; --line:#26333f;
+  --sea:#6aa9e0; --sea-soft:#1c3247; --bloom:#f06bb4; --bloom-soft:#43213a; --village:#5cc48a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0;text-wrap:balance}
+.sub{color:var(--muted);max-width:68ch;margin:6px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;position:relative}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--body);fill:var(--muted);font-size:12px}
+.pt circle{cursor:pointer;transition:r .15s}
+.pt:hover circle,.pt:focus circle{r:10}
+.pt:focus{outline:none}
+.pt:focus circle{stroke:var(--fg);stroke-width:2}
+.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.35;max-width:260px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.tip b{display:block}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls .lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+button.sort{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+button.sort[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--panel)}
+button.sort:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num{text-align:right} th.num{text-align:right}
+tr:last-child td{border-bottom:none}
+tr.front td:first-child{box-shadow:inset 3px 0 0 var(--bloom)}
+.where b{font-weight:600}
+.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.chip.v{background:color-mix(in srgb,var(--village) 18%,transparent);color:var(--village)}
+.chip.f{background:var(--bloom-soft);color:var(--bloom)}
+.bar{display:inline-block;height:6px;border-radius:3px;background:var(--sea);vertical-align:middle;margin-right:8px}
+.note{color:var(--muted);font-size:13px}
+a{color:var(--sea)}
+.foot{color:var(--muted);font-size:13px;max-width:75ch}
+@media (prefers-reduced-motion:reduce){.pt circle{transition:none}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Kokkinochoria rentals: price vs. prettiness</h1>
+    <p class="sub">26 houses with 3+ bedrooms offered long-term, as of 30 Nov 2026. Prettiness is my 1 to 10 score from each listing's first photos. Pink dots are the Pareto frontier: for each of these, no other house is both cheaper and prettier. Click any dot to open the listing.</p>
+  </header>
+
+  <div class="legend" aria-hidden="true">
+    <span><i class="dot" style="background:var(--bloom)"></i>Pareto frontier</span>
+    <span><i class="dot" style="background:var(--sea)"></i>Coastal (Pernera, Kapparis, Protaras, Ayia Triada)</span>
+    <span><i class="dot" style="background:var(--village)"></i>Inland village</span>
+  </div>
+
+  <div class="chart" id="chart"><div class="tip" id="tip" hidden></div></div>
+
+  <div class="controls" role="group" aria-label="Sort the list">
+    <span class="lbl">Sort by</span>
+    <button class="sort" id="s-cost" data-k="cost" aria-pressed="true">Cheapest first</button>
+    <button class="sort" id="s-quality" data-k="quality" aria-pressed="false">Prettiest first</button>
+    <button class="sort" id="s-value" data-k="value" aria-pressed="false">Prettiness per €1,000</button>
+    <button class="sort" id="s-size" data-k="size" aria-pressed="false">Biggest first</button>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Where</th><th class="num">€/month</th><th>Prettiness</th><th class="num">Beds</th><th class="num">m²</th><th>What the photos show</th><th>Listing</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+
+  <p class="foot">Sources: Spitogatos, Arena Properties, RentalsCYP. Bazaraki and Home.cy block automated browsing, so they're not included. Prettiness is one person's read of 4 photos per listing; agencies pick flattering shots. The Avgorou rent comes from the listing title (the page says "price on call"). Confirm availability before viewing.</p>
+</div>
+
+<script>
+const H=[
+ {area:"Avgorou",v:1,type:"Detached villa, private pool",beds:3,m2:null,price:1100,q:4.5,note:"Older two-storey house, dated tiled bathroom, plain bedrooms",src:"RentalsCYP",url:"https://www.rentalscyp.com/property/ref-avgv2-three-bed-house-with-one-ground-floor-bedroom-and-private-pool-e1100pcm/"},
+ {area:"Kapparis",v:0,type:"Villa, complex w/ shared pools",beds:3,m2:null,price:1250,q:4.5,note:"Plain exterior on a street, bare white rooms, ceiling fans",src:"RentalsCYP",url:"https://www.rentalscyp.com/property/ref-pck2-beautiful-three-bed-villa-with-2-5-bathrooms-complex-with-shared-pools/"},
+ {area:"Pernera",v:0,type:"Detached villa",beds:3,m2:135,price:1300,q:4.5,note:"Basic white box, paved yard, no pool",src:"Arena A2900",url:"https://www.arenapropertiescy.com/famagusta/pernera/rent-houses/detached-villa-pernera-lot-a2900"},
+ {area:"Protaras",v:0,type:"Villa, new build",beds:3,m2:100,price:1500,q:5.5,note:"Clean, modern, marble floors, but small and bland",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20771944"},
+ {area:"Vrysoulles",v:1,type:"Villa with pool",beds:3,m2:125,price:1500,q:5.5,note:"Pool in a bare paved yard, sparse bedrooms",src:"Arena A8846",url:"https://www.arenapropertiescy.com/famagusta/vrysoulles/rent-houses/villa-rent-vrysoulles-lot-a8846"},
+ {area:"Frenaros",v:1,type:"Bungalow, 577 m² plot",beds:4,m2:243,price:1500,q:4.5,note:"Single-storey on a main road, plain, palms out front",src:"Arena A11760",url:"https://www.arenapropertiescy.com/famagusta/frenaros/rent-houses/bungalow-rent-frenaros-lot-a11760"},
+ {area:"Xylofagou",v:1,type:"Detached, furnished",beds:4,m2:280,price:1500,q:4,note:"Big but dated: checkerboard floors, heavy decor, shed in the yard",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/19956788"},
+ {area:"Pernera",v:0,type:"Detached, garden",beds:3,m2:150,price:1700,q:6,note:"Bougainvillea-covered front, dated wood kitchen",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/19498278"},
+ {area:"Pernera",v:0,type:"Detached villa, pool",beds:3,m2:130,price:1700,q:6.5,note:"White villa, private pool, umbrella terrace",src:"Arena A12756",url:"https://www.arenapropertiescy.com/famagusta/pernera/rent-houses/detached-3-bedroom-villa-rent-pernera-paralimni-lot-a12756"},
+ {area:"Ayia Triada",v:0,type:"Villa, private pool",beds:3,m2:120,price:1800,q:6.5,note:"Crisp white villa, neat private pool, small yard",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20758601"},
+ {area:"Ayia Triada",v:0,type:"Villa, pool, timber deck",beds:3,m2:125,price:1900,q:7.5,note:"Lush garden, timber deck and pergola around the pool",src:"Arena A7408",url:"https://www.arenapropertiescy.com/famagusta/ayia-triada/rent-houses/3-bedroom-villa-rent-ayia-triada-lot-a7408"},
+ {area:"Ayia Triada",v:0,type:"Villa, private pool",beds:4,m2:130,price:1950,q:6.5,note:"Pool tucked among palms and flowers, a bit cramped",src:"Arena A13024",url:"https://www.arenapropertiescy.com/famagusta/ayia-triada/rent-houses/beautiful-4-bed-villa-private-swimming-pool-rent-ayia-triada-lot"},
+ {area:"Pernera",v:0,type:"Detached, pool",beds:3,m2:130,price:2000,q:7,note:"Palm garden, gazebo and pool; interiors a little dark",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/21377894"},
+ {area:"Kapparis",v:0,type:"Villa, private pool + garden",beds:3,m2:140,price:2000,q:6.5,note:"Good pool, traditional tiled interior",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20957450"},
+ {area:"Cape Greco",v:0,type:"Detached, sea views",beds:3,m2:135,price:2400,q:8,note:"Bright white rooms, sheer curtains, pool terrace",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20874009"},
+ {area:"Protaras",v:0,type:"Villa, pool",beds:3,m2:156,price:2400,q:7,note:"Modern with stone cladding, pool, slightly boxy",src:"Arena A8868",url:"https://www.arenapropertiescy.com/famagusta/protaras/rent-houses/3-bed-villa-rent-protaras-lot-a8868"},
+ {area:"Protaras",v:0,type:"Villa, pool",beds:3,m2:120,price:2500,q:8,note:"Designer feel, glass walls onto pool deck, flowers",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/17608505"},
+ {area:"Pernera",v:0,type:"Villa, private pool, sea view",beds:3,m2:135,price:2500,q:7.5,note:"Rooftop sea views, pool; photos are mostly drone shots",src:"Arena A11818",url:"https://www.arenapropertiescy.com/famagusta/kapparis/rent-houses/3-bedroom-villa-private-pool-pernera-lot-a11818"},
+ {area:"Kapparis",v:0,type:"Detached, gated, sea views",beds:3,m2:145,price:2700,q:8.5,note:"Built 2022: sleek black-and-white kitchen, pool, very stylish",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/21200945"},
+ {area:"Protaras",v:0,type:"Villa, pool",beds:4,m2:160,price:3000,q:7,note:"Big pool, pergola, hedged; looks like a holiday let",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20943154"},
+ {area:"Protaras",v:0,type:"Detached, exclusive complex",beds:3,m2:150,price:3100,q:8,note:"Minimalist modern, open kitchen, glass stair",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/19824600"},
+ {area:"Protaras",v:0,type:"Villa, pool, gardens",beds:4,m2:160,price:3200,q:8,note:"Mature gardens, large pool, pergola dining",src:"Arena A10249",url:"https://www.arenapropertiescy.com/famagusta/protaras/rent-houses/stunning-4-bedroom-villa-protaras-lot-a10249"},
+ {area:"Pernera",v:0,type:"Detached villa, pool",beds:3,m2:175,price:3350,q:7.5,note:"Pool with sea glimpse, white villa, plain lounge",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20411598"},
+ {area:"Kapparis",v:0,type:"Detached, furnished, pool",beds:3,m2:145,price:3500,q:8,note:"Modern, sea views from the pool, clean white kitchen",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/19705485"},
+ {area:"Kapparis",v:0,type:"Detached, furnished",beds:5,m2:222,price:7100,q:9,note:"Lawn down to the sea, warm boho interiors",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/21268375"},
+ {area:"Paralimni seafront",v:0,type:"Villa, beach access",beds:5,m2:222,price:8000,q:9.5,note:"Frontline sea views, big pool, magazine-grade interiors",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/19623038"}
+];
+const eur=n=>"€"+n.toLocaleString("en-US");
+// Pareto frontier: minimize price, maximize prettiness.
+H.forEach(h=>h.front=!H.some(o=>o!==h&&o.price<=h.price&&o.q>=h.q&&(o.price<h.price||o.q>h.q)));
+
+// ---- chart ----
+const W=1000,Ht=520,m={l:62,r:24,t:20,b:52};
+const lx=Math.log(1000),hx=Math.log(9000);
+const X=p=>m.l+(Math.log(p)-lx)/(hx-lx)*(W-m.l-m.r);
+const Y=q=>m.t+(10-q)/(10-3.5)*(Ht-m.t-m.b);
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const svg=el("svg",{viewBox:`0 0 ${W} ${Ht}`,role:"img","aria-label":"Scatter of monthly rent against prettiness score"});
+const chart=document.getElementById("chart");chart.prepend(svg);
+const css=v=>`var(--${v})`;
+[1000,1500,2000,3000,5000,8000].forEach(p=>{el("line",{x1:X(p),x2:X(p),y1:m.t,y2:Ht-m.b,stroke:css("line")},svg);const t=el("text",{x:X(p),y:Ht-m.b+20,"text-anchor":"middle"},svg);t.textContent=eur(p)});
+[4,5,6,7,8,9,10].forEach(q=>{el("line",{x1:m.l,x2:W-m.r,y1:Y(q),y2:Y(q),stroke:css("line")},svg);const t=el("text",{x:m.l-10,y:Y(q)+4,"text-anchor":"end"},svg);t.textContent=q});
+let t=el("text",{x:(W+m.l)/2,y:Ht-8,"text-anchor":"middle"},svg);t.textContent="Monthly rent (log scale) →  cheaper is left";
+t=el("text",{x:16,y:(Ht)/2,"text-anchor":"middle",transform:`rotate(-90 16 ${Ht/2})`},svg);t.textContent="Prettiness (1-10) ↑";
+// frontier step line
+const F=H.filter(h=>h.front).sort((a,b)=>a.price-b.price);
+let d="";F.forEach((h,i)=>{d+=(i?` H${X(h.price)} V${Y(h.q)}`:`M${X(h.price)} ${Y(h.q)}`)});
+el("path",{d,fill:"none",stroke:css("bloom"),"stroke-width":2,"stroke-dasharray":"5 4",opacity:.8},svg);
+// jitter identical points
+const seen={};
+const tip=document.getElementById("tip");
+H.forEach(h=>{
+  const key=h.price+"|"+h.q;const n=seen[key]=(seen[key]||0)+1;
+  const cx=X(h.price)+(n-1)*13, cy=Y(h.q);
+  const a=el("a",{href:h.url,target:"_blank",rel:"noopener",class:"pt",tabindex:0,"aria-label":`${h.area}, ${eur(h.price)} a month, prettiness ${h.q}`},svg);
+  el("circle",{cx,cy,r:h.front?8:6.5,fill:h.front?css("bloom"):h.v?css("village"):css("sea"),stroke:css("panel"),"stroke-width":1.5},a);
+  if(h.front){const right=cx>W-160;const lb=el("text",{x:right?cx-12:cx+12,y:n>1?cy+22:cy-9,"text-anchor":right?"end":"start",style:"fill:var(--fg);font-size:12px;font-weight:600"},svg);lb.textContent=h.area}
+  const show=()=>{tip.innerHTML=`<b>${h.area} · ${eur(h.price)}/mo</b>${h.beds} bed${h.m2?` · ${h.m2} m²`:""} · prettiness ${h.q}<br>${h.note}<br><i>Click to open ${h.src}</i>`;tip.hidden=false;
+    const r=svg.getBoundingClientRect(),c=chart.getBoundingClientRect(),s=r.width/W;
+    let left=r.left-c.left+cx*s+14, top=r.top-c.top+cy*s-10;
+    if(left+260>c.width) left=r.left-c.left+cx*s-274;
+    tip.style.left=Math.max(4,left)+"px";tip.style.top=top+"px"};
+  a.addEventListener("mouseenter",show);a.addEventListener("focus",show);
+  a.addEventListener("mouseleave",()=>tip.hidden=true);a.addEventListener("blur",()=>tip.hidden=true);
+});
+
+// ---- table ----
+const sorters={cost:(a,b)=>a.price-b.price||b.q-a.q,quality:(a,b)=>b.q-a.q||a.price-b.price,value:(a,b)=>b.q/b.price-a.q/a.price,size:(a,b)=>(b.m2||0)-(a.m2||0)};
+function render(k){
+  document.getElementById("rows").innerHTML=[...H].sort(sorters[k]).map(h=>`<tr class="${h.front?"front":""}">
+    <td class="where"><b>${h.area}</b>${h.v?'<span class="chip v">village</span>':""}${h.front?'<span class="chip f">frontier</span>':""}<div class="note">${h.type}</div></td>
+    <td class="num">${eur(h.price)}</td>
+    <td><span class="bar" style="width:${h.q*8}px"></span>${h.q}</td>
+    <td class="num">${h.beds}</td><td class="num">${h.m2??"–"}</td>
+    <td class="note">${h.note}</td>
+    <td><a href="${h.url}" target="_blank" rel="noopener">${h.src}</a></td></tr>`).join("");
+  document.querySelectorAll("button.sort").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+  try{localStorage.setItem("sortKey",k)}catch(e){}
+}
+document.querySelectorAll("button.sort").forEach(b=>b.addEventListener("click",()=>render(b.dataset.k)));
+let k0="cost";try{k0=localStorage.getItem("sortKey")||"cost"}catch(e){}
+render(sorters[k0]?k0:"cost");
+</script>
+</body>
+</html>
