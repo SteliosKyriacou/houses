@@ -9,26 +9,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: one column; chart is the hero, sortable ledger below. Whitewash + Aegean blue, bougainvillea for the frontier. */
+/* Layout: one column; filters, then the chart as hero, then a sortable ledger. Whitewash + Aegean blue, bougainvillea for the frontier, sandstone for Larnaca. */
 :root{
   --bg:#f7f8f9; --panel:#ffffff; --fg:#14202b; --muted:#5b6977; --line:#dde3e8;
-  --sea:#1f5f99; --sea-soft:#d8e6f3; --bloom:#c2187a; --bloom-soft:#f6d9ea; --village:#2e8b57;
+  --sea:#1f5f99; --bloom:#c2187a; --bloom-soft:#f6d9ea; --village:#2e8b57; --lar:#c47a12;
   --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --body:"DM Sans",ui-sans-serif,system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f161d; --panel:#16212b; --fg:#e6edf3; --muted:#93a3b2; --line:#26333f;
-  --sea:#6aa9e0; --sea-soft:#1c3247; --bloom:#f06bb4; --bloom-soft:#43213a; --village:#5cc48a; color-scheme:dark}}
+  --sea:#6aa9e0; --bloom:#f06bb4; --bloom-soft:#43213a; --village:#5cc48a; --lar:#e8a54a; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f161d; --panel:#16212b; --fg:#e6edf3; --muted:#93a3b2; --line:#26333f;
-  --sea:#6aa9e0; --sea-soft:#1c3247; --bloom:#f06bb4; --bloom-soft:#43213a; --village:#5cc48a; color-scheme:dark}
+  --sea:#6aa9e0; --bloom:#f06bb4; --bloom-soft:#43213a; --village:#5cc48a; --lar:#e8a54a; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
-.wrap{max-width:1080px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0;text-wrap:balance}
-.sub{color:var(--muted);max-width:68ch;margin:6px 0 0}
+.sub{color:var(--muted);max-width:72ch;margin:6px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;font-variant-numeric:tabular-nums}
+.stats div{display:grid}
+.stats b{font-family:var(--display);font-size:22px}
+.stats span{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.ring{width:11px;height:11px;border-radius:50%;display:inline-block;border:2.5px solid var(--fg);box-sizing:border-box}
 .chart{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;position:relative}
 svg{display:block;width:100%;height:auto}
 svg text{font-family:var(--body);fill:var(--muted);font-size:12px}
@@ -36,28 +41,30 @@ svg text{font-family:var(--body);fill:var(--muted);font-size:12px}
 .pt:hover circle,.pt:focus circle{r:10}
 .pt:focus{outline:none}
 .pt:focus circle{stroke:var(--fg);stroke-width:2}
-.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.35;max-width:260px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.35;max-width:270px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:2}
 .tip b{display:block}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.controls .lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
-button.sort{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
-button.sort[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--panel)}
-button.sort:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
-.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
-td.num{text-align:right} th.num{text-align:right}
+.controls .lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px;min-width:64px}
+button.pill{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+button.pill[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--panel)}
+button.pill:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;max-height:720px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;min-width:780px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel)}
+td.num,th.num{text-align:right}
 tr:last-child td{border-bottom:none}
 tr.front td:first-child{box-shadow:inset 3px 0 0 var(--bloom)}
 .where b{font-weight:600}
 .chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
 .chip.v{background:color-mix(in srgb,var(--village) 18%,transparent);color:var(--village)}
+.chip.l{background:color-mix(in srgb,var(--lar) 18%,transparent);color:var(--lar)}
+.chip.p{background:color-mix(in srgb,var(--fg) 10%,transparent);color:var(--fg)}
 .chip.f{background:var(--bloom-soft);color:var(--bloom)}
 .bar{display:inline-block;height:6px;border-radius:3px;background:var(--sea);vertical-align:middle;margin-right:8px}
 .note{color:var(--muted);font-size:13px}
 a{color:var(--sea)}
-.foot{color:var(--muted);font-size:13px;max-width:75ch}
+.foot{color:var(--muted);font-size:13px;max-width:80ch}
 @media (prefers-reduced-motion:reduce){.pt circle{transition:none}}
 </style>
 
@@ -65,24 +72,47 @@ a{color:var(--sea)}
 <body>
 <div class="wrap">
   <header>
-    <h1>Kokkinochoria rentals: price vs. prettiness</h1>
-    <p class="sub">34 houses with 3+ bedrooms for rent, as of 30 Nov 2026. Prettiness is my 1 to 10 score from each listing's first photos. Pink dots are the Pareto frontier: for each of these, no other house is both cheaper and prettier. Click any dot to open the listing.</p>
+    <h1>Family rentals, Kokkinochoria to Larnaca</h1>
+    <p class="sub">Houses with 3+ bedrooms for rent, from Sotira and Paralimni along the coast to Larnaca town, as of 30 Nov 2026. Prettiness is my 1 to 10 score from each listing's photos. Pink dots are the Pareto frontier for the current filter: no other house is both cheaper and prettier. Click any dot to open the listing.</p>
   </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="controls" role="group" aria-label="Region">
+    <span class="lbl">Region</span>
+    <button class="pill" data-g="reg" data-v="all" aria-pressed="true">Everywhere</button>
+    <button class="pill" data-g="reg" data-v="f" aria-pressed="false">Kokkinochoria</button>
+    <button class="pill" data-g="reg" data-v="l" aria-pressed="false">Larnaca to Xylofagou</button>
+  </div>
+  <div class="controls" role="group" aria-label="Landlord">
+    <span class="lbl">Landlord</span>
+    <button class="pill" data-g="own" data-v="all" aria-pressed="true">Anyone</button>
+    <button class="pill" data-g="own" data-v="p" aria-pressed="false">Private owners only</button>
+  </div>
+  <div class="controls" role="group" aria-label="Maximum rent">
+    <span class="lbl">Max rent</span>
+    <button class="pill" data-g="max" data-v="1500" aria-pressed="false">€1,500</button>
+    <button class="pill" data-g="max" data-v="2000" aria-pressed="false">€2,000</button>
+    <button class="pill" data-g="max" data-v="3000" aria-pressed="true">€3,000</button>
+    <button class="pill" data-g="max" data-v="99999" aria-pressed="false">Any</button>
+  </div>
 
   <div class="legend" aria-hidden="true">
     <span><i class="dot" style="background:var(--bloom)"></i>Pareto frontier</span>
-    <span><i class="dot" style="background:var(--sea)"></i>Coastal (Pernera, Kapparis, Protaras, Ayia Triada)</span>
-    <span><i class="dot" style="background:var(--village)"></i>Village (Sotira incl. Agia Thekla, Avgorou, Frenaros, Vrysoulles, Xylofagou)</span>
+    <span><i class="dot" style="background:var(--sea)"></i>Paralimni coast</span>
+    <span><i class="dot" style="background:var(--village)"></i>Kokkinochoria villages</span>
+    <span><i class="dot" style="background:var(--lar)"></i>Larnaca to Xylofagou</span>
+    <span><i class="ring"></i>Private owner (Bazaraki)</span>
   </div>
 
   <div class="chart" id="chart"><div class="tip" id="tip" hidden></div></div>
 
   <div class="controls" role="group" aria-label="Sort the list">
     <span class="lbl">Sort by</span>
-    <button class="sort" id="s-cost" data-k="cost" aria-pressed="true">Cheapest first</button>
-    <button class="sort" id="s-quality" data-k="quality" aria-pressed="false">Prettiest first</button>
-    <button class="sort" id="s-value" data-k="value" aria-pressed="false">Prettiness per €1,000</button>
-    <button class="sort" id="s-size" data-k="size" aria-pressed="false">Biggest first</button>
+    <button class="pill" data-g="sort" data-v="cost" aria-pressed="true">Cheapest first</button>
+    <button class="pill" data-g="sort" data-v="quality" aria-pressed="false">Prettiest first</button>
+    <button class="pill" data-g="sort" data-v="value" aria-pressed="false">Prettiness per €1,000</button>
+    <button class="pill" data-g="sort" data-v="size" aria-pressed="false">Biggest first</button>
   </div>
 
   <div class="tbl"><table>
@@ -90,102 +120,262 @@ a{color:var(--sea)}
     <tbody id="rows"></tbody>
   </table></div>
 
-  <p class="foot">Sources: Spitogatos, Arena Properties, RentalsCYP, dom.com.cy, Index.cy. The dom.com.cy listings don't state the lease term, so ask whether they're long-term. Bazaraki and Home.cy block automated browsing, so they're not plotted. Bazaraki leads I couldn't open: a <a href="https://www.bazaraki.com/real-estate-to-rent/xylofagou/" target="_blank" rel="noopener">3-bed villa in Xylofagou at €850</a> (170 m²) and a <a href="https://www.bazaraki.com/adv/6769208_3-bedroom-detached-house-to-rent/" target="_blank" rel="noopener">3-bed detached house in Famagusta district at €2,400</a>. Prettiness is one person's read of 4 photos per listing; agencies pick flattering shots. The Avgorou rent comes from the listing title (the page says "price on call"). Confirm availability before viewing.</p>
+  <p class="foot">Sources: Bazaraki (read through a normal browser session), Spitogatos, dom.com.cy, Arena Properties, RentalsCYP, Index.cy. On Bazaraki, private owners' 3+ bed houses have a median of €1,600 a month against €2,500 for agency listings, so the "Private owners only" filter is the closest thing here to local prices. Houses listed on several sites appear once; where a private owner and an agent list the same house, the private listing is kept. Two cheap Bazaraki ads have no photos, so they're in the table but not on the chart. Bazaraki has no houses for rent right now in Xylofagou, Ormideia, Xylotymbou, Troulloi or Avdellero. The dom.com.cy listings don't state the lease term. Prettiness is one person's read of 3 or 4 photos per listing. Confirm availability before viewing.</p>
 </div>
 
 <script>
-const H=[
- {area:"Avgorou",v:1,type:"Detached villa, private pool",beds:3,m2:null,price:1100,q:4.5,note:"Older two-storey house, dated tiled bathroom, plain bedrooms",src:"RentalsCYP",url:"https://www.rentalscyp.com/property/ref-avgv2-three-bed-house-with-one-ground-floor-bedroom-and-private-pool-e1100pcm/"},
- {area:"Kapparis",v:0,type:"Villa, complex w/ shared pools",beds:3,m2:null,price:1250,q:4.5,note:"Plain exterior on a street, bare white rooms, ceiling fans",src:"RentalsCYP",url:"https://www.rentalscyp.com/property/ref-pck2-beautiful-three-bed-villa-with-2-5-bathrooms-complex-with-shared-pools/"},
- {area:"Pernera",v:0,type:"Detached villa",beds:3,m2:135,price:1300,q:4.5,note:"Basic white box, paved yard, no pool",src:"Arena A2900",url:"https://www.arenapropertiescy.com/famagusta/pernera/rent-houses/detached-villa-pernera-lot-a2900"},
- {area:"Protaras",v:0,type:"Villa, new build",beds:3,m2:100,price:1500,q:5.5,note:"Clean, modern, marble floors, but small and bland",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20771944"},
- {area:"Vrysoulles",v:1,type:"Villa with pool",beds:3,m2:125,price:1500,q:5.5,note:"Pool in a bare paved yard, sparse bedrooms",src:"Arena A8846",url:"https://www.arenapropertiescy.com/famagusta/vrysoulles/rent-houses/villa-rent-vrysoulles-lot-a8846"},
- {area:"Frenaros",v:1,type:"Bungalow, 577 m² plot",beds:4,m2:243,price:1500,q:4.5,note:"Single-storey on a main road, plain, palms out front",src:"Arena A11760",url:"https://www.arenapropertiescy.com/famagusta/frenaros/rent-houses/bungalow-rent-frenaros-lot-a11760"},
- {area:"Xylofagou",v:1,type:"Detached, furnished",beds:4,m2:280,price:1500,q:4,note:"Big but dated: checkerboard floors, heavy decor, shed in the yard",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/19956788"},
- {area:"Pernera",v:0,type:"Detached, garden",beds:3,m2:150,price:1700,q:6,note:"Bougainvillea-covered front, dated wood kitchen",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/19498278"},
- {area:"Pernera",v:0,type:"Detached villa, pool",beds:3,m2:130,price:1700,q:6.5,note:"White villa, private pool, umbrella terrace",src:"Arena A12756",url:"https://www.arenapropertiescy.com/famagusta/pernera/rent-houses/detached-3-bedroom-villa-rent-pernera-paralimni-lot-a12756"},
- {area:"Ayia Triada",v:0,type:"Villa, private pool",beds:3,m2:120,price:1800,q:6.5,note:"Crisp white villa, neat private pool, small yard",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20758601"},
- {area:"Ayia Triada",v:0,type:"Villa, pool, timber deck",beds:3,m2:125,price:1900,q:7.5,note:"Lush garden, timber deck and pergola around the pool",src:"Arena A7408",url:"https://www.arenapropertiescy.com/famagusta/ayia-triada/rent-houses/3-bedroom-villa-rent-ayia-triada-lot-a7408"},
- {area:"Ayia Triada",v:0,type:"Villa, private pool",beds:4,m2:130,price:1950,q:6.5,note:"Pool tucked among palms and flowers, a bit cramped",src:"Arena A13024",url:"https://www.arenapropertiescy.com/famagusta/ayia-triada/rent-houses/beautiful-4-bed-villa-private-swimming-pool-rent-ayia-triada-lot"},
- {area:"Pernera",v:0,type:"Detached, pool",beds:3,m2:130,price:2000,q:7,note:"Palm garden, gazebo and pool; interiors a little dark",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/21377894"},
- {area:"Kapparis",v:0,type:"Villa, private pool + garden",beds:3,m2:140,price:2000,q:6.5,note:"Good pool, traditional tiled interior",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20957450"},
- {area:"Cape Greco",v:0,type:"Detached, sea views",beds:3,m2:135,price:2400,q:8,note:"Bright white rooms, sheer curtains, pool terrace",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20874009"},
- {area:"Protaras",v:0,type:"Villa, pool",beds:3,m2:156,price:2400,q:7,note:"Modern with stone cladding, pool, slightly boxy",src:"Arena A8868",url:"https://www.arenapropertiescy.com/famagusta/protaras/rent-houses/3-bed-villa-rent-protaras-lot-a8868"},
- {area:"Protaras",v:0,type:"Villa, pool",beds:3,m2:120,price:2500,q:8,note:"Designer feel, glass walls onto pool deck, flowers",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/17608505"},
- {area:"Pernera",v:0,type:"Villa, private pool, sea view",beds:3,m2:135,price:2500,q:7.5,note:"Rooftop sea views, pool; photos are mostly drone shots",src:"Arena A11818",url:"https://www.arenapropertiescy.com/famagusta/kapparis/rent-houses/3-bedroom-villa-private-pool-pernera-lot-a11818"},
- {area:"Kapparis",v:0,type:"Detached, gated, sea views",beds:3,m2:145,price:2700,q:8.5,note:"Built 2022: sleek black-and-white kitchen, pool, very stylish",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/21200945"},
- {area:"Protaras",v:0,type:"Villa, pool",beds:4,m2:160,price:3000,q:7,note:"Big pool, pergola, hedged; looks like a holiday let",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20943154"},
- {area:"Protaras",v:0,type:"Detached, exclusive complex",beds:3,m2:150,price:3100,q:8,note:"Minimalist modern, open kitchen, glass stair",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/19824600"},
- {area:"Protaras",v:0,type:"Villa, pool, gardens",beds:4,m2:160,price:3200,q:8,note:"Mature gardens, large pool, pergola dining",src:"Arena A10249",url:"https://www.arenapropertiescy.com/famagusta/protaras/rent-houses/stunning-4-bedroom-villa-protaras-lot-a10249"},
- {area:"Pernera",v:0,type:"Detached villa, pool",beds:3,m2:175,price:3350,q:7.5,note:"Pool with sea glimpse, white villa, plain lounge",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/20411598"},
- {area:"Kapparis",v:0,type:"Detached, furnished, pool",beds:3,m2:145,price:3500,q:8,note:"Modern, sea views from the pool, clean white kitchen",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/19705485"},
- {area:"Kapparis",v:0,type:"Detached, furnished",beds:5,m2:222,price:7100,q:9,note:"Lawn down to the sea, warm boho interiors",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/21268375"},
- {area:"Avgorou",v:1,type:"House, garden, 340 m² plot",beds:3,m2:170,price:1450,q:6,note:"Furnished, fairly modern interiors with a statement chandelier, garden",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/246710/"},
- {area:"Sotira (Agia Thekla)",v:1,type:"Villa, private pool, jacuzzi",beds:3,m2:135,price:1900,q:5.5,note:"Plain two-storey, paved yard with 4×8 pool, solar panels, pets OK. Also on Index.cy",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/246317/"},
- {area:"Sotira (Agia Thekla)",v:1,type:"Villa, sea-view veranda, pool",beds:3,m2:170,price:2200,q:5.5,note:"Pool and sea-view balcony, all en-suite, dated kitchen",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/229674/"},
- {area:"Sotira (Agia Thekla)",v:1,type:"Villa, private pool",beds:4,m2:220,price:2300,q:6,note:"Pool with pergola on a big plot, plain white interiors",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/234387/"},
- {area:"Sotira (Agia Thekla)",v:1,type:"Villa, pool, near beach",beds:4,m2:null,price:2500,q:6.5,note:"White villa with pool and garden, modern-ish lounge",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/218237/"},
- {area:"Sotira (Agia Thekla)",v:1,type:"Villa, renovated Apr 2026",beds:3,m2:170,price:3000,q:7,note:"Lawn and pool, BBQ, fresh white kitchen",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/241403/"},
- {area:"Sotira (Agia Thekla)",v:1,type:"House, pool, palms",beds:3,m2:155,price:3000,q:6,note:"Pretty palm-lined pool, dated wood kitchen inside",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/229771/"},
- {area:"Sotira (Agia Thekla)",v:1,type:"House, 939 m² plot",beds:4,m2:210,price:5500,q:4,note:"Dated, scrubby plot, listing says it's under renovation",src:"dom.com.cy",url:"https://dom.com.cy/en/catalog/rent/216801/"},
- {area:"Paralimni seafront",v:0,type:"Villa, beach access",beds:5,m2:222,price:8000,q:9.5,note:"Frontline sea views, big pool, magazine-grade interiors",src:"Spitogatos",url:"https://www.spitogatos.com.cy/en/19623038"}
+// ---- data ----
+const TY={d:"Detached house",s:"Semi-detached",v:"Villa",m:"Maisonette"};
+const SL={d:"detached-house",s:"semi-detached",v:"villa",m:"maisonette"};
+const S=id=>"https://www.spitogatos.com.cy/en/"+id, D=id=>"https://dom.com.cy/en/catalog/rent/"+id+"/";
+// Famagusta listings from the first passes: [area, village, type, beds, m2, price, q, note, src, url]
+const F0=[
+ ["Avgorou",1,"Detached villa, private pool",3,null,1100,4.5,"Older two-storey house, dated tiled bathroom","RentalsCYP","https://www.rentalscyp.com/property/ref-avgv2-three-bed-house-with-one-ground-floor-bedroom-and-private-pool-e1100pcm/"],
+ ["Kapparis",0,"Villa, shared pools",3,null,1250,4.5,"Plain exterior, bare white rooms","RentalsCYP","https://www.rentalscyp.com/property/ref-pck2-beautiful-three-bed-villa-with-2-5-bathrooms-complex-with-shared-pools/"],
+ ["Pernera",0,"Detached villa",3,135,1300,4.5,"Basic white box, paved yard, no pool","Arena A2900","https://www.arenapropertiescy.com/famagusta/pernera/rent-houses/detached-villa-pernera-lot-a2900"],
+ ["Protaras",0,"Villa, new build",3,100,1500,5.5,"Clean, modern, marble floors, small","Spitogatos",S(20771944)],
+ ["Vrysoulles",1,"Villa with pool",3,125,1500,5.5,"Pool in a bare paved yard","Arena A8846","https://www.arenapropertiescy.com/famagusta/vrysoulles/rent-houses/villa-rent-vrysoulles-lot-a8846"],
+ ["Frenaros",1,"Bungalow, 577 m² plot",4,243,1500,4.5,"Single-storey on a main road, plain","Arena A11760","https://www.arenapropertiescy.com/famagusta/frenaros/rent-houses/bungalow-rent-frenaros-lot-a11760"],
+ ["Xylofagou",1,"Detached, furnished",4,280,1500,4,"Big but dated, checkerboard floors","Spitogatos",S(19956788)],
+ ["Avgorou",1,"House, garden",3,170,1450,6,"Furnished, fairly modern, chandelier","dom.com.cy",D(246710)],
+ ["Pernera",0,"Detached, garden",3,150,1700,6,"Bougainvillea front, dated kitchen","Spitogatos",S(19498278)],
+ ["Pernera",0,"Detached villa, pool",3,130,1700,6.5,"White villa, private pool","Arena A12756","https://www.arenapropertiescy.com/famagusta/pernera/rent-houses/detached-3-bedroom-villa-rent-pernera-paralimni-lot-a12756"],
+ ["Ayia Triada",0,"Villa, private pool",3,120,1800,6.5,"Crisp white villa, neat pool","Spitogatos",S(20758601)],
+ ["Ayia Triada",0,"Villa, pool, timber deck",3,125,1900,7.5,"Lush garden, deck and pergola","Arena A7408","https://www.arenapropertiescy.com/famagusta/ayia-triada/rent-houses/3-bedroom-villa-rent-ayia-triada-lot-a7408"],
+ ["Ayia Triada",0,"Villa, private pool",4,130,1950,6.5,"Pool among palms, a bit cramped","Arena A13024","https://www.arenapropertiescy.com/famagusta/ayia-triada/rent-houses/beautiful-4-bed-villa-private-swimming-pool-rent-ayia-triada-lot"],
+ ["Pernera",0,"Detached, pool",3,130,2000,7,"Palm garden, gazebo, pool","Spitogatos",S(21377894)],
+ ["Kapparis",0,"Villa, pool + garden",3,140,2000,6.5,"Good pool, traditional interior","Spitogatos",S(20957450)],
+ ["Sotira (Agia Thekla)",1,"Villa, sea-view veranda, pool",3,170,2200,5.5,"All en-suite, dated kitchen","dom.com.cy",D(229674)],
+ ["Sotira (Agia Thekla)",1,"Villa, private pool",4,220,2300,6,"Pool with pergola, plain interiors","dom.com.cy",D(234387)],
+ ["Cape Greco",0,"Detached, sea views",3,135,2400,8,"Bright white rooms, pool terrace","Spitogatos",S(20874009)],
+ ["Protaras",0,"Villa, pool",3,156,2400,7,"Modern, stone cladding","Arena A8868","https://www.arenapropertiescy.com/famagusta/protaras/rent-houses/3-bed-villa-rent-protaras-lot-a8868"],
+ ["Protaras",0,"Villa, pool",3,120,2500,8,"Glass walls onto pool deck","Spitogatos",S(17608505)],
+ ["Pernera",0,"Villa, pool, sea view",3,135,2500,7.5,"Rooftop sea views, pool","Arena A11818","https://www.arenapropertiescy.com/famagusta/kapparis/rent-houses/3-bedroom-villa-private-pool-pernera-lot-a11818"],
+ ["Sotira (Agia Thekla)",1,"Villa, pool, near beach",4,null,2500,6.5,"White villa, pool, garden","dom.com.cy",D(218237)],
+ ["Kapparis",0,"Detached, gated, sea views",3,145,2700,8.5,"Built 2022, sleek and stylish","Spitogatos",S(21200945)],
+ ["Protaras",0,"Villa, pool",4,160,3000,7,"Big pool, reads like a holiday let","Spitogatos",S(20943154)],
+ ["Sotira (Agia Thekla)",1,"Villa, renovated 2026",3,170,3000,7,"Lawn, pool, fresh white kitchen","dom.com.cy",D(241403)],
+ ["Sotira (Agia Thekla)",1,"House, pool, palms",3,155,3000,6,"Palm-lined pool, dated kitchen","dom.com.cy",D(229771)],
+ ["Protaras",0,"Detached, gated complex",3,150,3100,8,"Minimalist modern, glass stair","Spitogatos",S(19824600)],
+ ["Protaras",0,"Villa, pool, gardens",4,160,3200,8,"Mature gardens, large pool","Arena A10249","https://www.arenapropertiescy.com/famagusta/protaras/rent-houses/stunning-4-bedroom-villa-protaras-lot-a10249"],
+ ["Pernera",0,"Detached villa, pool",3,175,3350,7.5,"Pool with sea glimpse","Spitogatos",S(20411598)],
+ ["Kapparis",0,"Detached, pool",3,145,3500,8,"Modern, sea views from the pool","Spitogatos",S(19705485)],
+ ["Sotira (Agia Thekla)",1,"House, 939 m² plot",4,210,5500,4,"Dated, under renovation","dom.com.cy",D(216801)],
+ ["Kapparis",0,"Detached, furnished",5,222,7100,9,"Lawn down to the sea","Spitogatos",S(21268375)],
+ ["Paralimni seafront",0,"Villa, beach access",5,222,8000,9.5,"Frontline sea views, big pool","Spitogatos",S(19623038)]
 ];
+// Bazaraki: [id, price, type+beds, m2, area, region f/l, village, private, q, note]
+const BZ=[
+ [6870585,800,"d3",191,"Liopetri","f",1,1,null,"No photos in the ad"],
+ [6876482,820,"d3",89,"Frenaros","f",1,1,3.5,"Small, dated interiors"],
+ [6877646,850,"d3",120,"Frenaros","f",1,1,3.5,"Dated kitchen and furniture"],
+ [6831657,850,"d4",180,"Larnaca (Agioi Anargyroi)","l",0,1,4,"Older house, tiled terrace"],
+ [6846917,950,"d3",140,"Paralimni","f",0,1,4,"Bright but dated, stone fireplace"],
+ [6844804,1000,"s3",150,"Livadia","l",0,1,4,"Empty, bougainvillea outside"],
+ [6727287,1000,"s3",120,"Livadia","l",0,0,4,"Empty, wood floors"],
+ [6835192,1000,"s3",210,"Oroklini","l",0,1,3.5,"Plain, tired exterior"],
+ [6820332,1000,"v3",130,"Livadia","l",0,0,4,"Dated interior"],
+ [6872514,1100,"s3",100,"Livadia","l",0,0,4,"Dated wood kitchen"],
+ [6854691,1100,"s3",250,"Larnaca (Kamares)","l",0,1,null,"No photos in the ad"],
+ [6835851,1100,"d3",190,"Oroklini","l",0,0,4,"Plain, older"],
+ [6330939,1200,"s3",118,"Larnaca (Skala)","l",0,0,4,"Plain, empty"],
+ [6739971,1200,"d3",100,"Larnaca (Agioi Anargyroi)","l",0,0,3.5,"Empty, dated"],
+ [6830854,1200,"s3",240,"Aradippou","l",0,1,4,"Plain, wood floors"],
+ [6779760,1250,"d3",150,"Paralimni","f",0,1,6,"Pool, simple modern house"],
+ [6759146,1300,"v3",130,"Pernera","f",0,1,6.5,"Private pool, modern white villa"],
+ [6865258,1300,"v3",127,"Pernera","f",0,0,5.5,"Garden, dated interior"],
+ [6774348,1300,"s3",140,"Oroklini coast","l",0,0,5,"Bright, simple"],
+ [6759180,1300,"s5",204,"Larnaca (Kamares)","l",0,0,4,"Plain, five bedrooms"],
+ [6810274,1300,"s3",120,"Larnaca (Chrysopolitissa)","l",0,0,4,"Bare white rooms"],
+ [6854025,1300,"s3",170,"Aradippou","l",0,0,4.5,"Garden, ornate decor"],
+ [6789488,1300,"d3",120,"Larnaca (Harbour)","l",0,0,3.5,"Bare yard and rooms"],
+ [6837525,1300,"s3",180,"Aradippou","l",0,0,4.5,"Garden, ornate furniture"],
+ [6821834,1300,"d3",180,"Larnaca (Agios Nikolaos)","l",0,0,4,"Dated"],
+ [6760353,1300,"s3",180,"Livadia","l",0,1,4,"Dark kitchen"],
+ [6775050,1300,"d3",150,"Larnaca (Agios Nikolaos)","l",0,1,4,"Plain, empty"],
+ [6821744,1400,"s3",128,"Livadia","l",0,1,4,"Dated furniture"],
+ [6822801,1450,"d3",120,"Larnaca (Harbour)","l",0,0,3.5,"Bare"],
+ [6841048,1500,"v4",156,"Protaras","f",0,1,5.5,"Clean modern bedrooms"],
+ [6825838,1500,"d3",250,"Protaras (Profitis Elias)","f",0,1,5.5,"Lawn garden, simple"],
+ [6802828,1500,"v3",160,"Pyla coast","l",0,1,6.5,"Shared pool, modern lounge"],
+ [6749647,1500,"s3",180,"Aradippou","l",0,1,4.5,"Dated, garden"],
+ [6863585,1500,"s3",220,"Larnaca (Sotiros)","l",0,1,4,"Plain; also on Spitogatos"],
+ [6860084,1500,"d3",150,"Aradippou","l",0,0,5.5,"Modern interior"],
+ [6816920,1550,"d3",130,"Larnaca (Sotiros)","l",0,0,4,"Cluttered"],
+ [6854534,1600,"d3",120,"Vrysoulles","f",1,0,5.5,"Modern interior"],
+ [6766324,1600,"d3",135,"Kapparis","f",0,1,6,"Modern white rooms; also listed by an agent"],
+ [6863514,1600,"s3",160,"Larnaca (Sotiros)","l",0,1,4,"Plain"],
+ [6820336,1600,"s3",150,"Livadia","l",0,0,5,"Classic villa"],
+ [6711428,1600,"d3",170,"Pyla","l",0,0,5.5,"Modern bungalow, sleek kitchen"],
+ [6552047,1650,"v3",140,"Pernera","f",0,0,5,"Terrace, red sofas"],
+ [6839851,1650,"d3",145,"Oroklini","l",0,1,5,"Modest, fireplace; also on dom.com.cy"],
+ [6749378,1650,"d3",120,"Oroklini","l",0,0,6,"Pool, garden"],
+ [6843960,1650,"d3",190,"Dhekelia","l",0,0,5.5,"Pool, dated interior"],
+ [6835491,1650,"d3",160,"Dhekelia","l",0,1,5.5,"Pool and garden"],
+ [6866051,1700,"d3",153,"Kapparis","f",0,0,5,"Lush garden, dated interior"],
+ [6868417,1750,"d3",150,"Oroklini","l",0,1,6,"Pool, modern kitchen"],
+ [6844678,1750,"d3",160,"Livadia (Kokkines)","l",0,1,4.5,"Simple; listed three times"],
+ [6819255,1750,"s4",150,"Livadia","l",0,0,4,"Dated"],
+ [6677574,1800,"d4",150,"Oroklini","l",0,0,5,"Bougainvillea, plain"],
+ [6839515,1800,"d3",220,"Livadia","l",0,0,6,"Modern, bright"],
+ [6821403,1800,"v5",250,"Livadia","l",0,0,4.5,"Cluttered, garden"],
+ [6825123,1900,"v3",500,"Sotira (Agia Thekla)","f",1,1,5.5,"Pool, jacuzzi, solar, pets OK; also on dom.com.cy and Index.cy"],
+ [6861986,1900,"m4",190,"Larnaca (Chrysopolitissa)","l",0,0,6.5,"Stylish modern interiors"],
+ [6840130,1900,"d4",180,"Larnaca (Sotiros)","l",0,0,6,"Modern"],
+ [6848289,1950,"v3",200,"Aradippou","l",0,0,5,"Ornate, garden"],
+ [6473005,1950,"v3",200,"Pyla coast","l",0,0,5,"Leafy garden"],
+ [4739383,2000,"d3",125,"Protaras","f",0,1,5,"Garden, simple"],
+ [6862504,2000,"m3",150,"Oroklini","l",0,1,6.5,"Modern, garden terrace"],
+ [6357230,2000,"v3",165,"Pyla coast","l",0,1,7,"Modern, pool"],
+ [6781483,2000,"s3",160,"Oroklini","l",0,0,6.5,"Lush garden, modern"],
+ [6780035,2000,"d3",190,"Oroklini","l",0,1,6.5,"Pool, modern"],
+ [6775478,2000,"s3",130,"Oroklini coast","l",0,0,6,"Lush garden, sea views"],
+ [6794696,2000,"s3",130,"Dhekelia","l",0,0,5.5,"Sea views, dated"],
+ [6825615,2000,"d3",135,"Dhekelia","l",0,0,5.5,"Pool, dated"]
+];
+// Larnaca agency listings: [area, type, beds, m2, price, q, note, src, id]
+const LA=[
+ ["Larnaca town","Villa",4,320,2200,5,"Plain outside, new black-and-wood kitchen","S",15073125],
+ ["Larnaca town","Villa",3,200,1550,4.5,"Dated furniture, palm garden","S",16516935],
+ ["Oroklini","Villa, pool",3,280,3000,7,"Stone-clad villa, pool set in a lawn","S",17512686],
+ ["Aradippou","Detached house",3,180,1500,4,"Dated, baroque sofa","S",19486708],
+ ["Livadia","Villa",3,200,1300,4.5,"Plain villa by open fields","S",19548424],
+ ["Larnaca town","Villa",5,200,2800,6,"Palm courtyard, clean lounge","S",20078620],
+ ["Oroklini","Villa",4,350,2800,6.5,"White villa, curved balconies, palms","S",20123737],
+ ["Larnaca (Sotiros)","Detached house",4,272,2200,4.5,"Empty, plain, big terrace","S",20213587],
+ ["Oroklini","Detached house, pool",4,230,2300,6,"Semi-furnished, wood floors, pool","S",20403993],
+ ["Livadia","Villa, pool",3,170,2500,6.5,"Pool lined with cypresses","S",20676815],
+ ["Larnaca town","Detached house",5,400,2800,6,"Huge and bright, near the hospital","S",20757073],
+ ["Pyla","Semi-detached",3,180,1600,5,"Ordinary, 410 m² plot","S",20757210],
+ ["Larnaca town","Villa",3,170,1500,4.5,"Plain, behind railings","S",20764657],
+ ["Larnaca town","Upper-floor house",3,228,1300,4.5,"Big veranda, plain","S",20764742],
+ ["Larnaca town","Detached house",4,508,3300,7.5,"Modern, lawn, outdoor lounge","S",20764907],
+ ["Larnaca (Chrysopolitissa)","Detached house",4,210,2500,5.5,"Stone house, leafy 571 m² plot","S",20764935],
+ ["Oroklini","Villa, pool",3,190,2500,7,"Pool in a lush garden, near the sea","S",20764959],
+ ["Livadia","Villa",3,180,2600,6,"Modern, quiet street","S",20765060],
+ ["Livadia","Upper-floor house",3,120,1000,3.5,"Empty and dated","S",20794908],
+ ["Livadia","Detached house",3,100,1350,4.5,"Furnished, 270 m² garden","S",20834151],
+ ["Larnaca (Kamares)","Detached house",4,245,2500,5,"Spiral stair, traditional decor","S",20858824],
+ ["Pyla seafront","Villa",5,595,12500,9.5,"Beachfront, infinity pool","S",20912967],
+ ["Dhekelia seafront","Villa",5,400,10500,8.5,"Sea from the bedrooms","S",20967199],
+ ["Larnaca (Kamares)","Semi-detached",5,204,1300,5,"Plain modern","S",20984336],
+ ["Larnaca (Agios Nikolaos)","Semi-detached",3,230,1350,4,"Dark, dated","S",21076586],
+ ["Aradippou","Detached house, pool",3,180,3200,7.5,"Built 2026, pool, furnished","S",21085922],
+ ["Larnaca town","Detached house",4,226,2000,4,"Empty, dated tiling","S",21090676],
+ ["Larnaca (Agios Nikolaos)","Maisonette",3,145,1100,4,"Dated; listed twice","S",21093841],
+ ["Oroklini beach","Detached house",3,155,2400,6,"100 m from the beach, dated sofas","S",21327490],
+ ["Livadia","Detached house",3,140,1300,4,"Built 2001, dated","S",21127523],
+ ["Aradippou","Detached house",3,241,2000,4.5,"Showy, ornate","S",21154876],
+ ["Larnaca (Drosia)","Detached house",3,180,1300,4,"Dated, leafy street","S",21207799],
+ ["Larnaca (Agios Nikolaos)","Upper-floor house",3,140,1250,3.5,"Dated","S",21256301],
+ ["Livadia","Detached house",3,117,1700,4,"Plain, bare surroundings","S",21258670],
+ ["Dhekelia","Detached house",3,130,2000,4.5,"Near the sea, cluttered","S",21309821],
+ ["Dhekelia seafront","Villa",5,400,9500,8.5,"Built 2022, beachfront","S",21377973],
+ ["Aradippou (Krasa)","Villa",3,120,2200,8,"Brand new, luxe interiors","S",21383773],
+ ["Larnaca town","Bungalow",3,160,1400,5,"Renovated corner bungalow","S",21393736],
+ ["Aradippou","Villa",3,160,1600,4.5,"Plain bungalow","S",21399007],
+ ["Livadia","Villa, pool",4,375,3600,7,"Modern, pool","D",218345],
+ ["Oroklini","House, sea views",3,160,1800,5.5,"Sea views, dated inside","D",218375],
+ ["Pyla coast","House, pool",3,130,3600,6.5,"Pool, plain modern","D",218581],
+ ["Larnaca (Agioi Anargyroi)","Maisonette",4,200,2800,5,"Average townhouse","D",219057],
+ ["Larnaca (Agios Nikolaos)","Villa",5,400,3000,5,"Big, plain interiors","D",220091],
+ ["Larnaca (Drosia)","Townhouse",4,240,4000,6.5,"Modern, bougainvillea","D",221388],
+ ["Livadia seafront","Villa, gated, pool",4,260,4500,6.5,"Seafront complex; from July 2026","D",222286],
+ ["Pyla coast","House",3,250,4000,5,"Heavy traditional decor","D",223295],
+ ["Livadia","House, pool",4,260,3500,7,"Modern, sleek kitchen","D",223963],
+ ["Oroklini","Villa, renovated",3,160,2500,7,"Sleek marble and wood","D",224696],
+ ["Aradippou","Villa",4,363,3300,7.5,"Modern, landscaped garden","D",226849],
+ ["Larnaca (Drosia)","House, pool",3,240,2500,5.5,"Pool, dated lounge","D",229470],
+ ["Pyla","Villa, infinity pool",5,332,3500,8,"Huge garden, infinity pool","D",232019],
+ ["Oroklini","Villa",4,350,2350,7,"Arched villa, palms; also €2,500 on Spitogatos","D",233142],
+ ["Larnaca (Sotiros)","House",6,370,4200,5.5,"Modern outside, dated inside","D",234696],
+ ["Livadia","Villa, pool",3,190,2800,7.5,"New, pool, garden","D",235202],
+ ["Oroklini","House, pool",3,190,3000,7,"Pool, bright modern","D",236298],
+ ["Pyla","Villa",4,200,2500,6,"Neoclassical, dated inside","D",237317],
+ ["Dhekelia","House, pool",3,190,4500,8,"Stylish modern; from Jan 2027","D",237464],
+ ["Dhekelia seafront","Villa",5,400,9700,8.5,"Seafront, lawn and pool","D",240147],
+ ["Livadia","House",4,269,1850,5.5,"Modern outside, plain rooms","D",240858],
+ ["Aradippou","House",4,298,1500,4,"Dated heavy furniture","D",241553],
+ ["Livadia","Villa",3,200,3000,6.5,"Modern, clean","D",243166],
+ ["Oroklini coast","Semi-detached",3,200,3450,7.5,"Bright, modern, garden","D",243212],
+ ["Larnaca (Faneromeni)","House",5,312,3200,5,"Dated wood kitchen","D",243767],
+ ["Oroklini","House, pool",3,165,1800,6,"Pool with bougainvillea","D",244255],
+ ["Larnaca (Sotiros)","Upper-floor house",3,230,1200,4.5,"Ordinary","D",244480],
+ ["Livadia","Semi-detached",3,165,2600,7,"Scandi-modern interiors","D",244829],
+ ["Pyla coast","House",3,230,4200,7.5,"Modern, bright","D",245520],
+ ["Larnaca (Drosia)","House",3,200,1300,4.5,"Plain, dated","D",247540],
+ ["Aradippou","Villa, 6,000 m² plot",5,688,11000,5,"Dated wood interiors","D",247747],
+ ["Oroklini","Townhouse",3,160,1250,4.5,"Ordinary","D",248851],
+ ["Livadia","Villa, pool",3,250,3300,6,"New two-storey, pool","D",248877]
+];
+const H=[];
+F0.forEach(([area,v,type,beds,m2,price,q,note,src,url])=>H.push({area,r:"f",v,type,beds,m2,price,q,note,src,url,priv:0}));
+BZ.forEach(([id,price,tb,m2,area,r,v,priv,q,note])=>{const t=tb[0],beds=+tb.slice(1);H.push({area,r,v,type:TY[t],beds,m2,price,q,note,src:priv?"Bazaraki (owner)":"Bazaraki",url:`https://www.bazaraki.com/adv/${id}_${beds}-bedroom-${SL[t]}-to-rent/`,priv})});
+LA.forEach(([area,type,beds,m2,price,q,note,s,id])=>H.push({area,r:"l",v:0,type,beds,m2,price,q,note,src:s==="S"?"Spitogatos":"dom.com.cy",url:s==="S"?S(id):D(id),priv:0}));
+
 const eur=n=>"€"+n.toLocaleString("en-US");
-// Pareto frontier: minimize price, maximize prettiness.
-H.forEach(h=>h.front=!H.some(o=>o!==h&&o.price<=h.price&&o.q>=h.q&&(o.price<h.price||o.q>h.q)));
+const state={reg:"all",own:"all",max:"3000",sort:"cost"};
+try{const s=JSON.parse(localStorage.getItem("rentState")||"{}");Object.assign(state,s)}catch(e){}
+const visible=()=>H.filter(h=>(state.reg==="all"||h.r===state.reg)&&(state.own==="all"||h.priv)&&h.price<=+state.max);
+const color=h=>h.r==="l"?"var(--lar)":h.v?"var(--village)":"var(--sea)";
 
 // ---- chart ----
-const W=1000,Ht=520,m={l:62,r:24,t:20,b:52};
-const lx=Math.log(1000),hx=Math.log(9000);
-const X=p=>m.l+(Math.log(p)-lx)/(hx-lx)*(W-m.l-m.r);
-const Y=q=>m.t+(10-q)/(10-3.5)*(Ht-m.t-m.b);
 const NS="http://www.w3.org/2000/svg";
 const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-const svg=el("svg",{viewBox:`0 0 ${W} ${Ht}`,role:"img","aria-label":"Scatter of monthly rent against prettiness score"});
-const chart=document.getElementById("chart");chart.prepend(svg);
-const css=v=>`var(--${v})`;
-[1000,1500,2000,3000,5000,8000].forEach(p=>{el("line",{x1:X(p),x2:X(p),y1:m.t,y2:Ht-m.b,stroke:css("line")},svg);const t=el("text",{x:X(p),y:Ht-m.b+20,"text-anchor":"middle"},svg);t.textContent=eur(p)});
-[4,5,6,7,8,9,10].forEach(q=>{el("line",{x1:m.l,x2:W-m.r,y1:Y(q),y2:Y(q),stroke:css("line")},svg);const t=el("text",{x:m.l-10,y:Y(q)+4,"text-anchor":"end"},svg);t.textContent=q});
-let t=el("text",{x:(W+m.l)/2,y:Ht-8,"text-anchor":"middle"},svg);t.textContent="Monthly rent (log scale) →  cheaper is left";
-t=el("text",{x:16,y:(Ht)/2,"text-anchor":"middle",transform:`rotate(-90 16 ${Ht/2})`},svg);t.textContent="Prettiness (1-10) ↑";
-// frontier step line
-const F=H.filter(h=>h.front).sort((a,b)=>a.price-b.price);
-let d="";F.forEach((h,i)=>{d+=(i?` H${X(h.price)} V${Y(h.q)}`:`M${X(h.price)} ${Y(h.q)}`)});
-el("path",{d,fill:"none",stroke:css("bloom"),"stroke-width":2,"stroke-dasharray":"5 4",opacity:.8},svg);
-// jitter identical points
-const seen={};
-const tip=document.getElementById("tip");
-H.forEach(h=>{
-  const key=h.price+"|"+h.q;const n=seen[key]=(seen[key]||0)+1;
-  const cx=X(h.price)+(n-1)*13, cy=Y(h.q);
-  const a=el("a",{href:h.url,target:"_blank",rel:"noopener",class:"pt",tabindex:0,"aria-label":`${h.area}, ${eur(h.price)} a month, prettiness ${h.q}`},svg);
-  el("circle",{cx,cy,r:h.front?8:6.5,fill:h.front?css("bloom"):h.v?css("village"):css("sea"),stroke:css("panel"),"stroke-width":1.5},a);
-  if(h.front){const right=cx>W-160;const lb=el("text",{x:right?cx-12:cx+12,y:n>1?cy+22:cy-9,"text-anchor":right?"end":"start",style:"fill:var(--fg);font-size:12px;font-weight:600"},svg);lb.textContent=h.area}
-  const show=()=>{tip.innerHTML=`<b>${h.area} · ${eur(h.price)}/mo</b>${h.beds} bed${h.m2?` · ${h.m2} m²`:""} · prettiness ${h.q}<br>${h.note}<br><i>Click to open ${h.src}</i>`;tip.hidden=false;
-    const r=svg.getBoundingClientRect(),c=chart.getBoundingClientRect(),s=r.width/W;
-    let left=r.left-c.left+cx*s+14, top=r.top-c.top+cy*s-10;
-    if(left+260>c.width) left=r.left-c.left+cx*s-274;
-    tip.style.left=Math.max(4,left)+"px";tip.style.top=top+"px"};
-  a.addEventListener("mouseenter",show);a.addEventListener("focus",show);
-  a.addEventListener("mouseleave",()=>tip.hidden=true);a.addEventListener("blur",()=>tip.hidden=true);
-});
+const chart=document.getElementById("chart"),tip=document.getElementById("tip");
+let svg;
+function draw(list){
+  if(svg)svg.remove();
+  const W=1000,Ht=540,m={l:62,r:24,t:20,b:52};
+  const pts=list.filter(h=>h.q!=null);
+  const maxP=Math.max(2000,...pts.map(h=>h.price));
+  const lx=Math.log(750),hx=Math.log(maxP*1.08);
+  const X=p=>m.l+(Math.log(p)-lx)/(hx-lx)*(W-m.l-m.r);
+  const Y=q=>m.t+(10-q)/(10-3)*(Ht-m.t-m.b);
+  svg=el("svg",{viewBox:`0 0 ${W} ${Ht}`,role:"img","aria-label":"Monthly rent against prettiness score"});chart.prepend(svg);
+  [800,1000,1500,2000,3000,5000,8000,12000].filter(p=>p<=maxP*1.08).forEach(p=>{el("line",{x1:X(p),x2:X(p),y1:m.t,y2:Ht-m.b,stroke:"var(--line)"},svg);el("text",{x:X(p),y:Ht-m.b+20,"text-anchor":"middle"},svg).textContent=eur(p)});
+  [3,4,5,6,7,8,9,10].forEach(q=>{el("line",{x1:m.l,x2:W-m.r,y1:Y(q),y2:Y(q),stroke:"var(--line)"},svg);el("text",{x:m.l-10,y:Y(q)+4,"text-anchor":"end"},svg).textContent=q});
+  el("text",{x:(W+m.l)/2,y:Ht-8,"text-anchor":"middle"},svg).textContent="Monthly rent (log scale), cheaper is left";
+  el("text",{x:16,y:Ht/2,"text-anchor":"middle",transform:`rotate(-90 16 ${Ht/2})`},svg).textContent="Prettiness (1-10)";
+  const F=pts.filter(h=>h.front).sort((a,b)=>a.price-b.price);
+  let d="";F.forEach((h,i)=>{d+=(i?` H${X(h.price)} V${Y(h.q)}`:`M${X(h.price)} ${Y(h.q)}`)});
+  if(d)el("path",{d,fill:"none",stroke:"var(--bloom)","stroke-width":2,"stroke-dasharray":"5 4",opacity:.8},svg);
+  const seen={};
+  [...pts].sort((a,b)=>a.front-b.front).forEach(h=>{
+    const key=h.price+"|"+h.q;const n=seen[key]=(seen[key]||0)+1;
+    const cx=X(h.price)+(n-1)*9, cy=Y(h.q)+((n-1)%2?6:0);
+    const a=el("a",{href:h.url,target:"_blank",rel:"noopener",class:"pt",tabindex:0,"aria-label":`${h.area}, ${eur(h.price)} a month, prettiness ${h.q}`},svg);
+    el("circle",{cx,cy,r:h.front?7.5:5.5,fill:h.front?"var(--bloom)":color(h),"fill-opacity":h.front?1:.85,stroke:h.priv?"var(--fg)":"var(--panel)","stroke-width":h.priv?2.5:1.2},a);
+    if(h.front){const right=cx>W-170;el("text",{x:right?cx-11:cx+11,y:cy-9,"text-anchor":right?"end":"start",style:"fill:var(--fg);font-size:12px;font-weight:600"},svg).textContent=h.area}
+    const show=()=>{tip.innerHTML=`<b>${h.area} · ${eur(h.price)}/mo</b>${h.beds} bed ${h.type.toLowerCase()}${h.m2?` · ${h.m2} m²`:""} · prettiness ${h.q}<br>${h.note}<br><i>${h.priv?"Private owner · ":""}click to open ${h.src}</i>`;tip.hidden=false;
+      const r=svg.getBoundingClientRect(),c=chart.getBoundingClientRect(),s=r.width/W;
+      let left=r.left-c.left+cx*s+14,top=r.top-c.top+cy*s-10;if(left+280>c.width)left=r.left-c.left+cx*s-284;
+      tip.style.left=Math.max(4,left)+"px";tip.style.top=top+"px"};
+    a.addEventListener("mouseenter",show);a.addEventListener("focus",show);
+    a.addEventListener("mouseleave",()=>tip.hidden=true);a.addEventListener("blur",()=>tip.hidden=true);
+  });
+}
 
-// ---- table ----
-const sorters={cost:(a,b)=>a.price-b.price||b.q-a.q,quality:(a,b)=>b.q-a.q||a.price-b.price,value:(a,b)=>b.q/b.price-a.q/a.price,size:(a,b)=>(b.m2||0)-(a.m2||0)};
-function render(k){
-  document.getElementById("rows").innerHTML=[...H].sort(sorters[k]).map(h=>`<tr class="${h.front?"front":""}">
-    <td class="where"><b>${h.area}</b>${h.v?'<span class="chip v">village</span>':""}${h.front?'<span class="chip f">frontier</span>':""}<div class="note">${h.type}</div></td>
+// ---- table + stats ----
+const sorters={cost:(a,b)=>a.price-b.price||(b.q??0)-(a.q??0),quality:(a,b)=>(b.q??0)-(a.q??0)||a.price-b.price,value:(a,b)=>(b.q??0)/b.price-(a.q??0)/a.price,size:(a,b)=>(b.m2||0)-(a.m2||0)};
+function render(){
+  const list=visible();
+  list.forEach(h=>h.front=h.q!=null&&!list.some(o=>o!==h&&o.q!=null&&o.price<=h.price&&o.q>=h.q&&(o.price<h.price||o.q>h.q)));
+  draw(list);
+  const ps=list.map(h=>h.price).sort((a,b)=>a-b),med=ps.length?ps[ps.length>>1]:0;
+  document.getElementById("stats").innerHTML=`<div><b>${list.length}</b><span>houses shown</span></div><div><b>${ps.length?eur(med):"–"}</b><span>median rent</span></div><div><b>${list.filter(h=>h.price<=1500).length}</b><span>at €1,500 or less</span></div><div><b>${list.filter(h=>h.priv).length}</b><span>private owners</span></div>`;
+  document.getElementById("rows").innerHTML=[...list].sort(sorters[state.sort]).map(h=>`<tr class="${h.front?"front":""}">
+    <td class="where"><b>${h.area}</b>${h.r==="l"?'<span class="chip l">Larnaca side</span>':h.v?'<span class="chip v">village</span>':""}${h.priv?'<span class="chip p">owner</span>':""}${h.front?'<span class="chip f">frontier</span>':""}<div class="note">${h.type}</div></td>
     <td class="num">${eur(h.price)}</td>
-    <td><span class="bar" style="width:${h.q*8}px"></span>${h.q}</td>
+    <td>${h.q==null?'<span class="note">no photos</span>':`<span class="bar" style="width:${h.q*8}px"></span>${h.q}`}</td>
     <td class="num">${h.beds}</td><td class="num">${h.m2??"–"}</td>
     <td class="note">${h.note}</td>
-    <td><a href="${h.url}" target="_blank" rel="noopener">${h.src}</a></td></tr>`).join("");
-  document.querySelectorAll("button.sort").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
-  try{localStorage.setItem("sortKey",k)}catch(e){}
+    <td><a href="${h.url}" target="_blank" rel="noopener">${h.src}</a></td></tr>`).join("")||'<tr><td colspan="7" class="note">No houses match these filters.</td></tr>';
+  document.querySelectorAll("button.pill").forEach(b=>b.setAttribute("aria-pressed",state[b.dataset.g]===b.dataset.v));
+  try{localStorage.setItem("rentState",JSON.stringify(state))}catch(e){}
 }
-document.querySelectorAll("button.sort").forEach(b=>b.addEventListener("click",()=>render(b.dataset.k)));
-let k0="cost";try{k0=localStorage.getItem("sortKey")||"cost"}catch(e){}
-render(sorters[k0]?k0:"cost");
+document.querySelectorAll("button.pill").forEach(b=>b.addEventListener("click",()=>{state[b.dataset.g]=b.dataset.v;render()}));
+render();
 </script>
 </body>
 </html>
